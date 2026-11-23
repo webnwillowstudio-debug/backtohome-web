@@ -1,0 +1,86 @@
+<!-- title: Contact | BACK TO HOME -->
+<!-- desc: Contact BACK TO HOME: ask a question, send a membership enquiry or explore partnership with a global Malayali movement for Kerala. -->
+<!-- nav: contact -->
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Contact</div>
+    <span class="eyebrow">Contact</span>
+    <h1>Let's <em class="accent">connect</em></h1>
+    <p>Questions, membership enquiries, partnership ideas or news to share: visitors, members and partners are all welcome to reach out.</p>
+  </div>
+</section>
+
+<section class="section bg-white" id="enquiry">
+  <div class="container apply-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Contact details</h2>
+      <!-- REPLACE: real email, phone and address -->
+      <div class="info-list">
+        <div><span class="ic">{{i:mail}}</span><p style="margin:0"><b>Email</b><span><a href="mailto:info@yourdomain.com">info@yourdomain.com</a></span></p></div>
+        <div><span class="ic">{{i:wa}}</span><p style="margin:0"><b>Phone / WhatsApp</b><span><a href="tel:+910000000000">+91 00000 00000</a></span></p></div>
+        <div><span class="ic">{{i:home}}</span><p style="margin:0"><b>Location</b><span>Kerala, India</span></p></div>
+        <div><span class="ic">{{i:clock}}</span><p style="margin:0"><b>Response time</b><span>Within 2 working days</span></p></div>
+      </div>
+    </div>
+
+    <div class="form-card reveal d1">
+      <!-- To receive submissions, set data-endpoint to your Formspree / API URL -->
+      <form id="contact-form" novalidate data-endpoint="">
+        <h3>Send an enquiry</h3>
+        <p class="sub">We read every message personally.</p>
+        <div class="grid-2">
+          <div class="field"><label for="c-name">Full name <i>*</i></label><input id="c-name" name="fullName" autocomplete="name" required><span class="msg">Please enter your name</span></div>
+          <div class="field"><label for="c-email">Email <i>*</i></label><input id="c-email" name="email" type="email" autocomplete="email" required><span class="msg">Enter a valid email</span></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="c-phone">Phone / WhatsApp</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+971 50 000 0000"></div>
+          <div class="field"><label for="c-country">Country of residence</label><input id="c-country" name="country" autocomplete="country-name"></div>
+        </div>
+        <div class="field"><label for="c-topic">Enquiry type <i>*</i></label>
+          <select id="c-topic" name="topic" required>
+            <option value="">Select</option>
+            <option value="general">General question</option>
+            <option value="membership">Membership enquiry</option>
+            <option value="employment">Employment</option>
+            <option value="business">Business</option>
+            <option value="investment">Investment</option>
+            <option value="collaboration">Collaboration / partnership</option>
+            <option value="ambassador">Become a global ambassador</option>
+            <option value="opportunity">Share an opportunity</option>
+            <option value="news">News or media</option>
+          </select><span class="msg">Select an enquiry type</span></div>
+        <div class="field"><label for="c-msg">Message <i>*</i></label><textarea id="c-msg" name="message" required></textarea><span class="msg">Please write a message</span></div>
+        <label class="consent"><input type="checkbox" name="consent" required> <span>I agree to be contacted by BACK TO HOME about my enquiry. See our <a href="privacy.html">Privacy Policy</a>.</span></label>
+        <div class="form-nav"><span></span><button type="submit" class="btn btn-gold">Send Enquiry {{i:arrow}}</button></div>
+      </form>
+      <div class="success" role="status">
+        <div class="tick"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h3>Thank you, <span id="c-success-name"></span>!</h3>
+        <p style="color:var(--ink-2)">Your enquiry has been received. We'll get back to you within 2 working days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container split top">
+    <div>
+      <span class="eyebrow reveal">FAQ</span>
+      <h2 class="reveal d1">Frequently Asked Questions</h2>
+      <p class="lead reveal d2">Can't find what you're looking for? Send us an enquiry and our team will get back to you.</p>
+      <a href="#enquiry" class="btn btn-green reveal d3" style="margin-top:1rem">Send an enquiry {{i:arrow}}</a>
+    </div>
+    <div class="faq">
+      <details class="reveal" open><summary>Who Is Eligible to Join BACK TO HOME?</summary><div class="ans">Any expat Malayali who is planning or considering a return to Kerala: employees, professionals, aspiring entrepreneurs, investors, and returnees who want to grow an existing venture.</div></details>
+      <details class="reveal"><summary>Do I Need to Return to Kerala Before Joining?</summary><div class="ans">No. Our programs are designed so you can prepare while still working abroad. Most sessions are online, with optional in-person meet-ups in Kerala.</div></details>
+      <details class="reveal"><summary>I Don't Have a Business Idea Yet. Can I Still Join?</summary><div class="ans">Yes. The Homecoming Blueprint starts with self-assessment and opportunity mapping, so you can find the path that suits you: a job, a business, a partnership or an investment.</div></details>
+      <details class="reveal"><summary>Does BACK TO HOME Guarantee Employment or Business Success?</summary><div class="ans">No one can honestly guarantee that. What we offer is structured guidance, feasibility support, mentors and a network that greatly improve your chances of a successful, well-planned return.</div></details>
+      <details class="reveal"><summary>How Much Investment Will I Need?</summary><div class="ans">It depends on your chosen path. Some members go into employment or consulting with no investment at all. We help you match opportunities to your actual investment capacity.</div></details>
+      <details class="reveal"><summary>How Can I Apply?</summary><div class="ans">Fill in the application form. Our team will review your profile and schedule a short discovery call to recommend the right program.</div></details>
+    </div>
+  </div>
+</section>
+

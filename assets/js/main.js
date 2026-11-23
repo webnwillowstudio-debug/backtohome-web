@@ -313,6 +313,52 @@
     });
   }
 
+  /* Contact form */
+  const cform = $("#contact-form");
+  if (cform) {
+    const topic = new URLSearchParams(location.search).get("topic");
+    const tsel = $("#c-topic", cform);
+    if (topic && $$("option", tsel).some((o) => o.value === topic)) tsel.value = topic;
+    const check = () => {
+      let ok = true;
+      $$("[required]", cform).forEach((inp) => {
+        let good = inp.type === "checkbox" ? inp.checked : inp.value.trim() !== "";
+        if (good && inp.type === "email") good = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
+        (inp.closest(".field") || inp.closest(".consent"))?.classList.toggle("err", !good);
+        if (!good) ok = false;
+      });
+      return ok;
+    };
+    cform.addEventListener("input", (e) => (e.target.closest(".field") || e.target.closest(".consent"))?.classList.remove("err"));
+    cform.addEventListener("change", (e) => (e.target.closest(".field") || e.target.closest(".consent"))?.classList.remove("err"));
+    cform.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!check()) return;
+      const data = Object.fromEntries(new FormData(cform).entries());
+      const ep = cform.dataset.endpoint;
+      if (ep) { try { await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) }); } catch (err) { console.warn(err); } }
+      cform.style.display = "none";
+      $("#c-success-name").textContent = (data.fullName || "").split(" ")[0] || "friend";
+      $(".success", cform.parentElement).classList.add("show");
+    });
+  }
+
+  /* News filter */
+  const nf = $("#news-filters");
+  if (nf) {
+    nf.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const c = b.dataset.f;
+      $$("button", nf).forEach((x) => x.classList.toggle("active", x === b));
+      $$("#news-list .post, .news-cats .nc").forEach((el) => {
+        const show = c === "all" || el.dataset.cat === c;
+        if (el.classList.contains("post")) el.hidden = !show;
+        else el.classList.toggle("on", c !== "all" && show);
+      });
+    });
+  }
+
   /* Newsletter */
   $$(".news").forEach((f) => f.addEventListener("submit", (e) => {
     e.preventDefault();
