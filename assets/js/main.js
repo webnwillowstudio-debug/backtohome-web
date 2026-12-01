@@ -89,6 +89,7 @@
   if (allProg) {
     const cats = ["All", ...new Set(P.map((p) => p.category))];
     const f = $("#prog-filters");
+    if (cats.length <= 2) f.hidden = true;
     f.innerHTML = cats.map((c, i) => `<button class="${i ? "" : "active"}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
     const draw = (c) => {
       allProg.innerHTML = P.filter((p) => c === "All" || p.category === c).map(progCard).join("");
@@ -132,25 +133,27 @@
     $("#pd-name").textContent = p.name;
     $("#pd-crumb").textContent = p.name;
     $("#pd-tag").textContent = p.tagline;
+    const steps = p.steps || [
+      { t: "Apply & discovery call", d: "Share your background. We'll schedule a short call to understand your goals." },
+      { t: "Join your cohort", d: "Attend live sessions, work on practical assignments and meet your mentors." },
+      { t: "Build your plan", d: "Every session moves your personal plan forward, so you finish with something concrete." },
+      { t: "Ongoing support", d: "Stay connected to the BACK TO HOME community, network and mentors after the program." }
+    ];
     detail.innerHTML = `
       <div>
-        <h2>Program overview</h2>
+        ${p.whatIs ? `<h2>What is an Integrator?</h2><p class="lead">${esc(p.whatIs)}</p>` : ""}
+        <h2>${p.whatIs ? "Why it matters" : "Program overview"}</h2>
         <p class="lead">${esc(p.summary)}</p>
         <div class="quote-card no-mark" style="padding:1.6rem 2rem;margin:1.6rem 0"><p style="font-size:1.1rem;margin:0"><b style="color:var(--gold-600)">Ideal for:</b> ${esc(p.idealFor)}</p></div>
+        <h2>How it works</h2>
+        <div class="timeline">${steps.map((s, i) => `<div class="t-item"><span class="wk">Step ${i + 1}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("")}</div>
         <h2>What you will achieve</h2>
         <div class="outcomes">${p.outcomes.map((o) => `<div>${esc(o)}</div>`).join("")}</div>
-        <h2>Curriculum</h2>
-        <div class="modules">${p.modules.map((m) => `<div class="module"><div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div></div>`).join("")}</div>
-        <h2>How it works</h2>
-        <div class="timeline">
-          <div class="t-item"><span class="wk">Step 1</span><h3>Apply & discovery call</h3><p>Share your background. We'll schedule a short call to understand your goals.</p></div>
-          <div class="t-item"><span class="wk">Step 2</span><h3>Join your cohort</h3><p>Attend live sessions, work on practical assignments and meet your mentors.</p></div>
-          <div class="t-item"><span class="wk">Step 3</span><h3>Build your plan</h3><p>Every session moves your personal plan forward, so you finish with something concrete.</p></div>
-          <div class="t-item"><span class="wk">Step 4</span><h3>Ongoing support</h3><p>Stay connected to the BACK TO HOME community, network and mentors after the program.</p></div>
-        </div>
+        ${p.modules ? `<h2>Curriculum</h2><div class="modules">${p.modules.map((m) => `<div class="module"><div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div></div>`).join("")}</div>` : ""}
+        ${p.outcome ? `<h2>The outcome</h2><div class="quote-card no-mark" style="padding:1.6rem 2rem;margin:1.6rem 0"><p style="font-size:1.25rem;margin:0">${esc(p.outcome)}</p></div>` : ""}
       </div>
       <aside class="side-card">
-        <div class="price">${esc(p.fee)} <small>${esc(p.feeNote)}</small></div>
+        ${p.fee ? `<div class="price">${esc(p.fee)} <small>${esc(p.feeNote)}</small></div>` : ""}
         <ul class="kv">
           <li><span>Duration</span><b>${esc(p.duration)}</b></li>
           <li><span>Format</span><b>${esc(p.mode)}</b></li>
@@ -158,11 +161,15 @@
           <li><span>Level</span><b>${esc(p.level)}</b></li>
           <li><span>Next intake</span><b>${esc(p.start)}</b></li>
         </ul>
-        <a class="btn btn-gold" href="apply.html?program=${p.id}">Apply for this program ${arrow}</a>
-        <a class="btn btn-outline" href="programs.html">See all programs</a>
+        <a class="btn btn-gold" href="apply.html?program=${p.id}">Apply for this programme ${arrow}</a>
+        <a class="btn btn-outline" href="programs.html">Back to initiatives</a>
       </aside>`;
     const others = $("#pd-others");
-    if (others) others.innerHTML = P.filter((x) => x.id !== p.id).slice(0, 3).map(progCard).join("");
+    const rest = P.filter((x) => x.id !== p.id).slice(0, 3);
+    if (others) {
+      if (rest.length) others.innerHTML = rest.map(progCard).join("");
+      else others.closest("section").remove();
+    }
   }
 
   /* Framework stepper */
