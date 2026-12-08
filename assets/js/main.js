@@ -350,6 +350,37 @@
     });
   }
 
+  /* Case study form */
+  const csform = $("#case-form");
+  if (csform) {
+    const check = () => {
+      let ok = true;
+      $$("[required]", csform).forEach((inp) => {
+        let good = inp.type === "checkbox" ? inp.checked : inp.value.trim() !== "";
+        if (good && inp.type === "email") good = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
+        (inp.closest(".field") || inp.closest(".consent"))?.classList.toggle("err", !good);
+        if (!good) ok = false;
+      });
+      return ok;
+    };
+    const clear = (e) => (e.target.closest(".field") || e.target.closest(".consent"))?.classList.remove("err");
+    csform.addEventListener("input", clear);
+    csform.addEventListener("change", clear);
+    $("[data-print]", csform).addEventListener("click", () => window.print());
+    csform.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!check()) { $(".err", csform)?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const data = Object.fromEntries(new FormData(csform).entries());
+      data.type = "case-study";
+      const ep = csform.dataset.endpoint;
+      if (ep) { try { await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) }); } catch (err) { console.warn(err); } }
+      csform.style.display = "none";
+      $("#cs-success-name").textContent = (data.filledBy || "").split(/[ ,]/)[0] || "friend";
+      $(".success", csform.parentElement).classList.add("show");
+      csform.parentElement.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   /* News filter */
   const nf = $("#news-filters");
   if (nf) {

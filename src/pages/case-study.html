@@ -1,0 +1,86 @@
+<!-- title: Business Case Study | BACK TO HOME -->
+<!-- desc: Share your business goals and challenges in short points. Takes 5 to 10 minutes. Used only for Integrator learning and case study purposes. -->
+<!-- nav: initiatives -->
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Case Study</div>
+    <span class="eyebrow">Format for Case Study</span>
+    <h1>Tell us about <em class="accent">your business</em></h1>
+    <p>Short points only. It takes 5 to 10 minutes to complete.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cs-wrap">
+    <div class="form-card cs-card reveal">
+      <!-- To receive submissions, set data-endpoint to your Formspree / API / Google Apps Script URL -->
+      <form id="case-form" novalidate data-endpoint="">
+        <div class="cs-block">
+          <h3>Business details</h3>
+          <div class="grid-2">
+            <div class="field"><label for="cs-company">Company <i>*</i></label><input id="cs-company" name="company" autocomplete="organization" required><span class="msg">Please enter the company name</span></div>
+            <div class="field"><label for="cs-industry">Industry <i>*</i></label><input id="cs-industry" name="industry" required><span class="msg">Please enter the industry</span></div>
+            <div class="field"><label for="cs-location">Location</label><input id="cs-location" name="location"></div>
+            <div class="field"><label for="cs-team">Team size</label><input id="cs-team" name="teamSize" inputmode="numeric"></div>
+            <div class="field"><label for="cs-filled">Filled by (name, role) <i>*</i></label><input id="cs-filled" name="filledBy" placeholder="e.g. Anil Kumar, Managing Director" required><span class="msg">Please enter your name and role</span></div>
+            <div class="field"><label for="cs-turnover">Annual turnover</label><input id="cs-turnover" name="annualTurnover" placeholder="e.g. ₹2 Crore"></div>
+            <div class="field"><label for="cs-email">Email <i>*</i></label><input id="cs-email" name="email" type="email" autocomplete="email" required><span class="msg">Enter a valid email</span></div>
+            <div class="field"><label for="cs-phone">WhatsApp number</label><input id="cs-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98000 00000"></div>
+          </div>
+        </div>
+
+        <div class="cs-block">
+          <h3><span class="cs-n">1</span>Goals <small>Revenue and expansion targets</small></h3>
+          <div class="cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th scope="col"><span class="sr">Goal</span></th><th scope="col">10 Years</th><th scope="col">5 Years</th><th scope="col">3 Years</th><th scope="col">1 Year</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Revenue Goal</th>
+                  <td><textarea name="revenue10y" aria-label="Revenue goal, 10 years"></textarea></td>
+                  <td><textarea name="revenue5y" aria-label="Revenue goal, 5 years"></textarea></td>
+                  <td><textarea name="revenue3y" aria-label="Revenue goal, 3 years"></textarea></td>
+                  <td><textarea name="revenue1y" aria-label="Revenue goal, 1 year"></textarea></td></tr>
+                <tr><th scope="row">Expansion Goal<small>branches, markets, products</small></th>
+                  <td><textarea name="expansion10y" aria-label="Expansion goal, 10 years"></textarea></td>
+                  <td><textarea name="expansion5y" aria-label="Expansion goal, 5 years"></textarea></td>
+                  <td><textarea name="expansion3y" aria-label="Expansion goal, 3 years"></textarea></td>
+                  <td><textarea name="expansion1y" aria-label="Expansion goal, 1 year"></textarea></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="cs-block">
+          <h3>Challenges</h3>
+          <div class="cs-q"><label for="cs-q2"><span class="cs-n">2</span><span><b>Employee Productivity</b><small>Output, skill gaps, accountability</small></span></label><textarea id="cs-q2" name="employeeProductivity"></textarea></div>
+          <div class="cs-q"><label for="cs-q3"><span class="cs-n">3</span><span><b>Competition</b><small>Who they are, where they are ahead</small></span></label><textarea id="cs-q3" name="competition"></textarea></div>
+          <div class="cs-q"><label for="cs-q4"><span class="cs-n">4</span><span><b>Leadership</b><small>Second-line leaders, decision making</small></span></label><textarea id="cs-q4" name="leadership"></textarea></div>
+          <div class="cs-q"><label for="cs-q5"><span class="cs-n">5</span><span><b>Attracting Ideal Customers</b><small>Reach, lead quality, conversion</small></span></label><textarea id="cs-q5" name="attractingCustomers"></textarea></div>
+          <div class="cs-q"><label for="cs-q6"><span class="cs-n">6</span><span><b>Retaining Ideal Customers</b><small>Repeat business, loyalty, churn</small></span></label><textarea id="cs-q6" name="retainingCustomers"></textarea></div>
+          <div class="cs-q"><label for="cs-q7"><span class="cs-n">7</span><span><b>Owner Dependency</b><small>What stops if the owner steps away?</small></span></label><textarea id="cs-q7" name="ownerDependency"></textarea></div>
+          <div class="cs-q"><label for="cs-q8"><span class="cs-n">8</span><span><b>Other Challenges</b><small>Anything else holding growth back</small></span></label><textarea id="cs-q8" name="otherChallenges"></textarea></div>
+        </div>
+
+        <div class="cs-q cs-key field">
+          <label for="cs-q9"><span class="cs-n">9</span><span><b>The One Problem We Want Solved First <i>*</i></b><small>If solved, what would change in the next 12 months?</small></span></label>
+          <textarea id="cs-q9" name="oneProblem" required></textarea>
+          <span class="msg">Please tell us the one problem to solve first</span>
+        </div>
+
+        <label class="consent"><input type="checkbox" name="consent" required> I understand the information shared here is used only for Integrator learning and case study purposes.</label>
+        <div class="form-nav cs-actions">
+          <button type="button" class="btn btn-outline" data-print>Print / Save as PDF</button>
+          <button type="submit" class="btn btn-green">Submit Case Study {{i:arrow}}</button>
+        </div>
+      </form>
+      <div class="success" role="status">
+        <div class="tick">{{i:check}}</div>
+        <h3>Thank you, <span id="cs-success-name">friend</span>.</h3>
+        <p>Your case study has been received. Our team will review it and get in touch.</p>
+        <div class="btn-row" style="justify-content:center"><a href="{{WA_URL}}" class="btn btn-wa" target="_blank" rel="noopener">Join the WhatsApp Community {{i:arrow}}</a></div>
+      </div>
+    </div>
+    <p class="cs-note">Back to Home | Information shared here is used only for Integrator learning and case study purposes.</p>
+  </div>
+</section>
