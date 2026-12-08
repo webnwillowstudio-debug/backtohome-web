@@ -1389,3 +1389,26 @@ a.aud{color:inherit}
 @media (hover:none){.wa-float span{display:none}}
 .to-top{right:calc(1.3rem + 4px)}
 @media (max-width:620px){.to-top{right:calc(1rem + 3px)}}
+
+/* Integrator Programme feature (home) */
+.ip-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:start}
+.ip-main{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius-lg);padding:2.4rem;box-shadow:var(--shadow-sm)}
+.ip-label{display:block;font-family:var(--display);font-weight:700;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-600);margin-bottom:.7rem}
+.ip-lead{font-size:1.08rem;line-height:1.7;color:var(--ink-2);margin:0}
+.ip-lead b{color:var(--green)}
+.ip-facts{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.ip-facts li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}
+.ip-facts strong{display:block;font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--green);line-height:1.1}
+.ip-facts span{display:block;font-size:.76rem;color:var(--muted);margin-top:.3rem}
+.ip-main .btn-row{margin-top:2rem}
+.ip-steps{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.ip-steps li{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 1.2rem;border-radius:16px;background:var(--sage);border:1px solid var(--line)}
+.ip-steps em{font-style:normal;flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:.8rem;color:var(--gold-600)}
+.ip-steps strong{display:block;font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink);line-height:1.35}
+.ip-steps span{display:block;font-size:.86rem;color:var(--ink-2);line-height:1.5;margin-top:.2rem}
+.ip-steps li.on{background:var(--green);border-color:var(--green)}
+.ip-steps li.on em{background:var(--gold);border-color:var(--gold);color:var(--green-950)}
+.ip-steps li.on strong{color:#fff}
+.ip-steps li.on span{color:rgba(255,255,255,.72)}
+@media (max-width:900px){.ip-grid{grid-template-columns:1fr;gap:1.6rem}.ip-main{padding:1.6rem}}
+@media (max-width:460px){.ip-facts{grid-template-columns:1fr 1fr 1fr;gap:.45rem}.ip-facts li{padding:.75rem .4rem}.ip-facts strong{font-size:1.25rem}.ip-main .btn{width:100%}}
